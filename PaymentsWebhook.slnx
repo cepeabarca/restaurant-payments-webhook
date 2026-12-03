@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PaymentsWebhook.Api/PaymentsWebhook.Api.csproj" />
+    <Project Path="src/PaymentsWebhook.Application/PaymentsWebhook.Application.csproj" />
+    <Project Path="src/PaymentsWebhook.Domain/PaymentsWebhook.Domain.csproj" />
+    <Project Path="src/PaymentsWebhook.Infrastructure/PaymentsWebhook.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PaymentsWebhook.E2ETests/PaymentsWebhook.E2ETests.csproj" />
+    <Project Path="tests/PaymentsWebhook.IntegrationTests/PaymentsWebhook.IntegrationTests.csproj" />
+    <Project Path="tests/PaymentsWebhook.TestSupport/PaymentsWebhook.TestSupport.csproj" />
+    <Project Path="tests/PaymentsWebhook.UnitTests/PaymentsWebhook.UnitTests.csproj" />
+  </Folder>
+</Solution>

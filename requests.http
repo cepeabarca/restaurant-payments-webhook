@@ -1,0 +1,61 @@
+@baseUrl = http://localhost:8080
+@secret = la-esquina-2026
+
+### 202 - approved payment for seeded order 1042 (total 500.00) is queued
+POST {{baseUrl}}/webhooks/payments
+Content-Type: application/json
+X-Webhook-Secret: {{secret}}
+
+{ "eventId": "evt_001", "orderId": 1042, "amount": 200.00, "status": "approved" }
+
+### Order 1042 is now partiallyPaid (200.00 of 500.00)
+GET {{baseUrl}}/orders/1042
+X-Webhook-Secret: {{secret}}
+
+### 200 - same eventId + orderId again is a duplicate, nothing changes
+POST {{baseUrl}}/webhooks/payments
+Content-Type: application/json
+X-Webhook-Secret: {{secret}}
+
+{ "eventId": "evt_001", "orderId": 1042, "amount": 200.00, "status": "approved" }
+
+### 202 - remaining 300.00 moves order 1042 to paid
+POST {{baseUrl}}/webhooks/payments
+Content-Type: application/json
+X-Webhook-Secret: {{secret}}
+
+{ "eventId": "evt_002", "orderId": 1042, "amount": 300.00, "status": "approved" }
+
+### 202 - any extra amount moves order 1042 to overpaid
+POST {{baseUrl}}/webhooks/payments
+Content-Type: application/json
+X-Webhook-Secret: {{secret}}
+
+{ "eventId": "evt_003", "orderId": 1042, "amount": 50.00, "status": "approved" }
+
+### 202 - rejected payment on order 1043 is recorded as processed, order unchanged
+POST {{baseUrl}}/webhooks/payments
+Content-Type: application/json
+X-Webhook-Secret: {{secret}}
+
+{ "eventId": "evt_004", "orderId": 1043, "amount": 200.00, "status": "rejected" }
+
+### 404 - unknown order
+POST {{baseUrl}}/webhooks/payments
+Content-Type: application/json
+X-Webhook-Secret: {{secret}}
+
+{ "eventId": "evt_005", "orderId": 9999, "amount": 10.00, "status": "approved" }
+
+### 400 - amount of zero
+POST {{baseUrl}}/webhooks/payments
+Content-Type: application/json
+X-Webhook-Secret: {{secret}}
+
+{ "eventId": "evt_006", "orderId": 1042, "amount": 0, "status": "approved" }
+
+### 401 - missing secret header
+POST {{baseUrl}}/webhooks/payments
+Content-Type: application/json
+
+{ "eventId": "evt_007", "orderId": 1042, "amount": 10.00, "status": "approved" }
